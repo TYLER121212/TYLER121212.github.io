@@ -167,6 +167,25 @@
   @media(min-width:640px){.shorts-grid a{flex-basis:calc((100% - 28px)/3);}}
   .shorts-grid img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;}
   .shorts-grid span{display:block;padding:10px 12px;font-size:.95rem;text-align:center;}
+  .jump{display:grid;grid-template-columns:1fr 1fr 1fr;max-width:420px;margin:16px auto;border:2px solid var(--amber);border-radius:10px;overflow:hidden;}
+  .jump a{padding:13px 0;color:var(--amber);text-decoration:none;font-size:1.1rem;font-weight:700;border-left:1px solid var(--amber);}
+  .jump a:first-child{border-left:0;background:var(--amber);color:#241a10;}
+  #videos{max-width:640px;margin:0 auto;}
+  .videos-note{color:var(--cream-dim);font-size:.9rem;margin:8px 0 16px;}
+  .songs{list-style:none;max-width:560px;margin:0 auto;padding:0;}
+  .songs a{display:flex;align-items:center;gap:14px;padding:15px 6px;border-bottom:1px solid #3d3226;color:var(--cream);text-decoration:none;font-size:1.1rem;text-align:left;}
+  .songs b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--amber);color:#241a10;display:grid;place-items:center;font-size:.9rem;}
+  .more-songs{max-width:560px;margin:0 auto;text-align:center;}
+  .more-songs summary{cursor:pointer;padding:16px;color:var(--amber);font-size:1.1rem;font-weight:700;}
+  section{scroll-margin-top:8px;}
+.pl{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:12px}
+.pl-in{width:100%;max-width:760px;text-align:center}
+.pl-in iframe{width:100%;aspect-ratio:16/9;border:0;background:#000;display:block}
+.pl-in.tall{max-width:min(420px,calc((100vh - 170px)*9/16))}
+.pl-in.tall iframe{aspect-ratio:9/16}
+.pl-x{display:block;margin:0 0 10px auto;font:700 1.1rem inherit;font-family:inherit;background:#fff;color:#111;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+.pl-more{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pl-more a{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 16px;text-decoration:none;font-size:1rem}
 </style>
 <!-- shorts-data:start -->
 <script type="application/ld+json">
@@ -181,6 +200,18 @@
   <div class="wrap">
     <div class="kicker">Singer · Songwriter · Performer</div>
     <h1>Sean Creighton Songwriter</h1>
+    <nav class="jump" aria-label="Jump to"><a href="#songs">Listen</a><a href="#videos">Watch</a><a href="#follow">Follow</a></nav>
+    <div id="videos">
+    <div class="video-shell">
+      <!-- This player shows the channel's auto-generated UPLOADS playlist (UUmeFtvlf_MUUJkSVC2puPGA).
+           It always displays the newest videos first and updates itself. Do not replace with a
+           manually curated playlist or a third-party widget. -->
+      <iframe src="https://www.youtube.com/embed?listType=playlist&list=UUmeFtvlf_MUUJkSVC2puPGA"
+              title="Sean Creighton Songwriter — latest videos" allowfullscreen
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <p class="videos-note">Newest videos, updated automatically.</p>
+    </div>
     <p class="tag">Original songs written around the world — performed on street corners and stages across 70 countries. One goal every time: make someone smile.</p>
      <img class="artwork" src="images/5-hero.jpg" alt="Sean Creighton Songwriter">
   
@@ -199,6 +230,7 @@
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.5 17.3c-.2.4-.7.5-1 .3-2.9-1.8-6.5-2.2-10.8-1.2-.4.1-.8-.2-.9-.6-.1-.4.2-.8.6-.9 4.7-1.1 8.7-.6 11.9 1.4.3.2.4.7.2 1zm1.4-3.2c-.3.4-.8.6-1.3.3-3.3-2-8.3-2.6-12.2-1.4-.5.1-1-.1-1.2-.6-.1-.5.1-1 .6-1.2 4.4-1.3 10-.7 13.8 1.6.4.3.6.9.3 1.3zm.2-3.3C15.2 8.4 8.7 8.2 5 9.4c-.6.2-1.2-.1-1.4-.7-.2-.6.1-1.2.7-1.4 4.2-1.3 11.4-1 15.9 1.5.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4z"/></svg>
         Listen on Spotify
       </a>
+      <a class="btn ghost" href="https://www.youtube.com/channel/UCmeFtvlf_MUUJkSVC2puPGA?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
       <a class="btn ghost" href="https://linktr.ee/seancreightonsongwriter" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
         All Links
@@ -207,22 +239,38 @@
   </div>
 </header>
 
-<!-- ============ LATEST VIDEOS (self-updating) ============ -->
-<section id="videos">
+<!-- ============ SONGS ============ -->
+<section id="songs">
   <div class="wrap">
-    <h2 class="section-title">Latest Videos</h2>
-    <p class="section-sub">New performances appear here automatically — subscribe so you never miss one.</p>
-    <div class="video-shell">
-      <!-- This player shows the channel's auto-generated UPLOADS playlist (UUmeFtvlf_MUUJkSVC2puPGA).
-           It always displays the newest videos first and updates itself. Do not replace with a
-           manually curated playlist or a third-party widget. -->
-      <iframe src="https://www.youtube.com/embed?listType=playlist&list=UUmeFtvlf_MUUJkSVC2puPGA"
-              title="Sean Creighton Songwriter — latest videos" allowfullscreen
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-    </div>
-    <div class="center">
-      <a class="btn primary" href="https://www.youtube.com/channel/UCmeFtvlf_MUUJkSVC2puPGA?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a>
-    </div>
+    <h2 class="section-title">Play a Song</h2>
+    <p class="section-sub">Tap a title. The whole song plays right here, free.</p>
+    <ul class="songs">
+<li><a data-yt="iecdWqa68mM" data-apple="https://music.apple.com/us/album/6854348914" href="https://youtu.be/iecdWqa68mM"><b>&#9654;</b>Take a Minute to Smile</a></li>
+<li><a data-yt="0qYGwy7m-q8" data-apple="https://music.apple.com/us/album/6823739123" href="https://youtu.be/0qYGwy7m-q8"><b>&#9654;</b>Hand in Mine</a></li>
+<li><a data-yt="MW8EyE8Zutc" data-apple="https://music.apple.com/us/album/6809586977" href="https://youtu.be/MW8EyE8Zutc"><b>&#9654;</b>Open up the Gateway</a></li>
+<li><a data-yt="E6HjDMW_H7Q" data-apple="https://music.apple.com/us/album/6809239282" href="https://youtu.be/E6HjDMW_H7Q"><b>&#9654;</b>Everybody’s Got a Boss</a></li>
+<li><a data-yt="0NlpxFgxuW4" data-apple="https://music.apple.com/us/album/6809038920" href="https://youtu.be/0NlpxFgxuW4"><b>&#9654;</b>One Winged Angel</a></li>
+<li><a data-yt="EmeaVdJcxHg" data-apple="https://music.apple.com/us/album/6808464717" href="https://youtu.be/EmeaVdJcxHg"><b>&#9654;</b>It’s Hard to Breathe</a></li>
+<li><a data-yt="ND6NYUUU5e8" data-apple="https://music.apple.com/us/album/6808386149" href="https://youtu.be/ND6NYUUU5e8"><b>&#9654;</b>I’d Like to Be in the Movies</a></li>
+    </ul>
+    <details class="more-songs"><summary>All 21 songs</summary>
+    <ul class="songs">
+<li><a data-yt="9XPFILDkPBA" data-apple="https://music.apple.com/us/album/6806674933" href="https://youtu.be/9XPFILDkPBA"><b>&#9654;</b>A Friend Like You</a></li>
+<li><a data-yt="_gGfW0cGhiA" data-apple="https://music.apple.com/us/album/6790183200" href="https://youtu.be/_gGfW0cGhiA"><b>&#9654;</b>Set My Spirit on Fire</a></li>
+<li><a data-yt="Vi0XQVyXNuk" data-apple="https://music.apple.com/us/album/6789201156" href="https://youtu.be/Vi0XQVyXNuk"><b>&#9654;</b>Cash Flow</a></li>
+<li><a data-yt="VlUpOBJf09I" data-apple="https://music.apple.com/us/album/6788162252" href="https://youtu.be/VlUpOBJf09I"><b>&#9654;</b>I’m in Motion for You</a></li>
+<li><a data-yt="tjHmRmhRojg" data-apple="https://music.apple.com/us/album/6788156678" href="https://youtu.be/tjHmRmhRojg"><b>&#9654;</b>Big Wheels &amp; Tons of Steel</a></li>
+<li><a data-yt="YEdlMHO3gjQ" data-apple="https://music.apple.com/us/album/6787559018" href="https://youtu.be/YEdlMHO3gjQ"><b>&#9654;</b>The Way You Do</a></li>
+<li><a data-yt="XcVAvCqk_rM" data-apple="https://music.apple.com/us/album/6787739633" href="https://youtu.be/XcVAvCqk_rM"><b>&#9654;</b>Don’t Have You</a></li>
+<li><a data-yt="Uws-XVWmmkg" data-apple="https://music.apple.com/us/album/6787547968" href="https://youtu.be/Uws-XVWmmkg"><b>&#9654;</b>We Could Be Good</a></li>
+<li><a data-yt="1fZAVERdG4U" data-apple="https://music.apple.com/us/album/6787176565" href="https://youtu.be/1fZAVERdG4U"><b>&#9654;</b>Miss My Baby</a></li>
+<li><a data-yt="Nuq-riOOLkk" data-apple="https://music.apple.com/us/album/6780968984" href="https://youtu.be/Nuq-riOOLkk"><b>&#9654;</b>Girl Like You</a></li>
+<li><a data-yt="B38IiNLNUAA" data-apple="https://music.apple.com/us/album/6780967968" href="https://youtu.be/B38IiNLNUAA"><b>&#9654;</b>I’ll Be Ready</a></li>
+<li><a data-yt="alZ7Dbs0n4o" data-apple="https://music.apple.com/us/album/6780960683" href="https://youtu.be/alZ7Dbs0n4o"><b>&#9654;</b>Angel</a></li>
+<li><a data-yt="84VBz94ojUA" data-apple="https://music.apple.com/us/album/6780969038" href="https://youtu.be/84VBz94ojUA"><b>&#9654;</b>Silver Ship</a></li>
+<li><a data-yt="-q9oH0TEvvg" data-apple="https://music.apple.com/us/album/6769492999" href="https://youtu.be/-q9oH0TEvvg"><b>&#9654;</b>Hurricane</a></li>
+    </ul>
+    </details>
   </div>
 </section>
 
@@ -267,7 +315,7 @@
 <section id="listen">
   <div class="wrap">
     <h2 class="section-title">Listen to the Music</h2>
-    <p class="section-sub">Pick your platform — it's all the same songs.</p>
+    <p class="section-sub">Pick your platform.</p>
     <div class="grid">
       <a class="tile" href="https://open.spotify.com/artist/5PpXKelwRVOYwlV9UunlZf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.5 17.3c-.2.4-.7.5-1 .3-2.9-1.8-6.5-2.2-10.8-1.2-.4.1-.8-.2-.9-.6-.1-.4.2-.8.6-.9 4.7-1.1 8.7-.6 11.9 1.4.3.2.4.7.2 1zm1.4-3.2c-.3.4-.8.6-1.3.3-3.3-2-8.3-2.6-12.2-1.4-.5.1-1-.1-1.2-.6-.1-.5.1-1 .6-1.2 4.4-1.3 10-.7 13.8 1.6.4.3.6.9.3 1.3zm.2-3.3C15.2 8.4 8.7 8.2 5 9.4c-.6.2-1.2-.1-1.4-.7-.2-.6.1-1.2.7-1.4 4.2-1.3 11.4-1 15.9 1.5.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4z"/></svg>
@@ -325,5 +373,34 @@
   </div>
 </footer>
 
+<script>
+(function(){
+var box=null,last=null;
+function close(){if(!box)return;box.remove();box=null;document.body.style.overflow='';if(last)last.focus();}
+function shut(){if(history.state&&history.state.pl){history.back();}else{close();}}
+window.addEventListener('popstate',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box)shut();});
+document.addEventListener('click',function(e){
+var a=e.target.closest&&e.target.closest('a');
+if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+var s=a.href.match(/youtube\.com\/shorts\/([\w-]{11})/),id=a.getAttribute('data-yt')||(s&&s[1]);
+if(!id)return;
+e.preventDefault();close();last=a;
+box=document.createElement('div');box.className='pl';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Player');
+box.innerHTML='<div class="pl-in"><button type="button" class="pl-x">&#10005; Close</button><iframe title="Player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe><p class="pl-more"></p></div>';
+if(s)box.firstChild.className='pl-in tall';
+box.querySelector('iframe').src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+var more=box.querySelector('.pl-more');
+function add(t,u){var l=document.createElement('a');l.textContent=t;l.href=u;l.target='_blank';l.rel='noopener';more.appendChild(l);}
+add('Open in YouTube','https://youtu.be/'+id);
+if(a.getAttribute('data-apple'))add('Apple Music',a.getAttribute('data-apple'));
+if(!s)add('Spotify','https://open.spotify.com/artist/5PpXKelwRVOYwlV9UunlZf');
+more.addEventListener('click',function(ev){ev.stopPropagation();});
+box.addEventListener('click',function(ev){if(ev.target===box||ev.target.className==='pl-x')shut();});
+document.body.appendChild(box);document.body.style.overflow='hidden';
+history.pushState({pl:1},'');box.querySelector('.pl-x').focus();
+});
+})();
+</script>
 </body>
 </html>
