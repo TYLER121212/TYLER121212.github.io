@@ -1,0 +1,114 @@
+# Keeps the Shorts row on the home page in step with the YouTube channel.
+name: Update Shorts
+
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-shorts
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild the Shorts row from YouTube
+        run: |
+          python3 - <<'PY'
+          import datetime, html, json, re, time, urllib.request
+          import xml.etree.ElementTree as ET
+
+          SITE = "songwriter"
+          FEED = "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHmeFtvlf_MUUJkSVC2puPGA"  # Shorts only
+          START, COUNT = 6, 6  # main shows the 6 newest; the songwriter site shows the 6 after those, so the two never match
+          PINNED = []  # always shown first: (video id, title)
+          NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+
+
+          def fetch():
+              for attempt in range(5):
+                  try:
+                      with urllib.request.urlopen(FEED, timeout=30) as r:
+                          entries = ET.fromstring(r.read()).findall("a:entry", NS)
+                      if entries:
+                          return entries
+                  except Exception as e:
+                      print("feed error:", e)
+                  time.sleep(20)
+              raise SystemExit("YouTube feed unavailable, page left as it is")
+
+
+          def clean(title):
+              return re.sub(r"\s+", " ", re.sub(r"#\w+", "", title or "")).strip(" .|-") or "New Short"
+
+
+          unique, seen = [], {"be my christmas (ukulele)"}
+          found = []
+          for e in fetch():
+              vid = e.findtext("yt:videoId", namespaces=NS)
+              if vid and re.fullmatch(r"[\w-]{11}", vid):
+                  found.append((vid, clean(e.findtext("a:title", namespaces=NS)), e.findtext("a:published", namespaces=NS)))
+          for vid, title, date in sorted(found, key=lambda v: v[2], reverse=True):
+              if title.lower() not in seen and vid != "SQ2JPJ3tmy4":
+                  seen.add(title.lower())
+                  unique.append((vid, title, date))
+          videos = [(i, t, "2026-12-11T17:05:08-08:00") for i, t in PINNED] + unique[START:START + COUNT]
+          if len(videos) < 3:
+              raise SystemExit("too few Shorts in the feed, page left as it is")
+
+
+          def card(vid, title):
+              t = html.escape(title)
+              img = (f'<img loading="lazy" src="https://i.ytimg.com/vi/{vid}/oar2.jpg" '
+                     f"onerror=\"this.onerror=null;this.src='https://i.ytimg.com/vi/{vid}/hqdefault.jpg'\" alt=\"{t}\">")
+              open_a = f'href="https://www.youtube.com/shorts/{vid}" target="_blank" rel="noopener">'
+              if SITE == "main":
+                  return f'<a class="short" {open_a}{img}<span class="play">&#9654;</span><span class="cap">{t}</span></a>'
+              return f"<a {open_a}{img}<span>{t}</span></a>"
+
+
+          items = [{"@type": "ListItem", "position": n, "item": {
+              "@type": "VideoObject", "name": t, "description": f"{t}, a YouTube Short by Sean Creighton Songwriter.",
+              "thumbnailUrl": f"https://i.ytimg.com/vi/{v}/hqdefault.jpg", "uploadDate": d,
+              "embedUrl": f"https://www.youtube.com/embed/{v}", "url": f"https://www.youtube.com/shorts/{v}"}}
+              for n, (v, t, d) in enumerate(videos, 1)]
+          data = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": "Sean Creighton Songwriter Shorts",
+                             "itemListElement": items}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
+          def put(page, name, body):
+              pattern = re.compile(f"(<!-- {name}:start -->\n).*?(<!-- {name}:end -->)", re.S)
+              page, n = pattern.subn(lambda m: m[1] + body + "\n" + m[2], page)
+              if n != 1:
+                  raise SystemExit(f"marker {name} missing, page left as it is")
+              return page
+
+
+          old = open("index.html", encoding="utf-8", newline="").read()
+          new = put(old, "shorts", "\n".join(card(v, t) for v, t, _ in videos))
+          new = put(new, "shorts-data", f'<script type="application/ld+json">\n{data}\n</script>')
+          if new != old:
+              open("index.html", "w", encoding="utf-8", newline="").write(new)
+              today = datetime.date.today().isoformat()
+              sm = open("sitemap.xml", encoding="utf-8", newline="").read()
+              open("sitemap.xml", "w", encoding="utf-8", newline="").write(re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{today}</lastmod>", sm))
+              print("updated:", ", ".join(t for _, t, _ in videos))
+          else:
+              print("no new Shorts")
+          PY
+      - name: Publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update Shorts from YouTube"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
