@@ -162,15 +162,17 @@
   }
   @media(max-width:480px){ .btn{width:100%;justify-content:center;} }
   /* shorts */
-  .shorts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:780px;margin:0 auto;}
-  @media(min-width:640px){.shorts-grid{grid-template-columns:repeat(3,1fr);}}
-  .shorts-grid a{display:block;background:var(--card);border-radius:var(--radius);overflow:hidden;color:var(--cream);text-decoration:none;}
-  .shorts-grid img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;}
+  .shorts-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:780px;margin:0 auto;}
+  .shorts-grid a{display:block;flex:0 0 calc((100% - 14px)/2);background:var(--card);border-radius:var(--radius);overflow:hidden;color:var(--cream);text-decoration:none;}
+  @media(min-width:640px){.shorts-grid a{flex-basis:calc((100% - 28px)/3);}}
+  .shorts-grid img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;}
   .shorts-grid span{display:block;padding:10px 12px;font-size:.95rem;text-align:center;}
 </style>
+<!-- shorts-data:start -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ItemList","name":"Sean Creighton Songwriter Shorts","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"VideoObject","name":"It's Hard to Breathe","description":"It's Hard to Breathe, an original song by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/SuC9euhBQz0/oar2.jpg","uploadDate":"2026-12-30T18:00:32-08:00","embedUrl":"https://www.youtube.com/embed/SuC9euhBQz0","url":"https://www.youtube.com/shorts/SuC9euhBQz0"}},{"@type":"ListItem","position":2,"item":{"@type":"VideoObject","name":"Big Wheels and Tons of Steel","description":"Big Wheels and Tons of Steel, an original song by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/jOXZtriKixQ/oar2.jpg","uploadDate":"2026-12-19T18:00:17-08:00","embedUrl":"https://www.youtube.com/embed/jOXZtriKixQ","url":"https://www.youtube.com/shorts/jOXZtriKixQ"}},{"@type":"ListItem","position":3,"item":{"@type":"VideoObject","name":"Angel","description":"Angel, an original song by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/t4oDjlVpMzQ/oar2.jpg","uploadDate":"2026-12-16T18:00:27-08:00","embedUrl":"https://www.youtube.com/embed/t4oDjlVpMzQ","url":"https://www.youtube.com/shorts/t4oDjlVpMzQ"}},{"@type":"ListItem","position":4,"item":{"@type":"VideoObject","name":"Shine Your Light","description":"Shine Your Light, an original song by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/cri81ViiZy4/oar2.jpg","uploadDate":"2026-12-10T18:00:28-08:00","embedUrl":"https://www.youtube.com/embed/cri81ViiZy4","url":"https://www.youtube.com/shorts/cri81ViiZy4"}},{"@type":"ListItem","position":5,"item":{"@type":"VideoObject","name":"Did You Even Notice Me?","description":"Did You Even Notice Me?, an original song by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/VEWAFvNDCHQ/oar2.jpg","uploadDate":"2026-11-26T13:05:17-08:00","embedUrl":"https://www.youtube.com/embed/VEWAFvNDCHQ","url":"https://www.youtube.com/shorts/VEWAFvNDCHQ"}},{"@type":"ListItem","position":6,"item":{"@type":"VideoObject","name":"A Friend Like You","description":"A Friend Like You, an original song by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/5lDTeYH75TI/oar2.jpg","uploadDate":"2026-09-06T10:54:41-07:00","embedUrl":"https://www.youtube.com/embed/5lDTeYH75TI","url":"https://www.youtube.com/shorts/5lDTeYH75TI"}}]}
+{"@context":"https://schema.org","@type":"ItemList","name":"Sean Creighton Songwriter Shorts","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"VideoObject","name":"Get Right Out of My Mind","description":"Get Right Out of My Mind, a YouTube Short by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/7i10zWQl5cM/hqdefault.jpg","uploadDate":"2026-12-28T02:00:17+00:00","embedUrl":"https://www.youtube.com/embed/7i10zWQl5cM","url":"https://www.youtube.com/shorts/7i10zWQl5cM"}},{"@type":"ListItem","position":2,"item":{"@type":"VideoObject","name":"Open Up the Gateway","description":"Open Up the Gateway, a YouTube Short by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/t8UIxiI4qFE/hqdefault.jpg","uploadDate":"2026-12-27T02:00:00+00:00","embedUrl":"https://www.youtube.com/embed/t8UIxiI4qFE","url":"https://www.youtube.com/shorts/t8UIxiI4qFE"}},{"@type":"ListItem","position":3,"item":{"@type":"VideoObject","name":"Inside That Honey Jar","description":"Inside That Honey Jar, a YouTube Short by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/eds2JxyntWQ/hqdefault.jpg","uploadDate":"2026-12-26T02:00:21+00:00","embedUrl":"https://www.youtube.com/embed/eds2JxyntWQ","url":"https://www.youtube.com/shorts/eds2JxyntWQ"}},{"@type":"ListItem","position":4,"item":{"@type":"VideoObject","name":"Everybody's Got a Boss","description":"Everybody's Got a Boss, a YouTube Short by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/Dq1Eom1RnxE/hqdefault.jpg","uploadDate":"2026-12-25T02:00:19+00:00","embedUrl":"https://www.youtube.com/embed/Dq1Eom1RnxE","url":"https://www.youtube.com/shorts/Dq1Eom1RnxE"}},{"@type":"ListItem","position":5,"item":{"@type":"VideoObject","name":"Take a Minute to Smile","description":"Take a Minute to Smile, a YouTube Short by Sean Creighton Songwriter.","thumbnailUrl":"https://i.ytimg.com/vi/Ec2wa2unjUw/hqdefault.jpg","uploadDate":"2026-12-23T02:00:02+00:00","embedUrl":"https://www.youtube.com/embed/Ec2wa2unjUw","url":"https://www.youtube.com/shorts/Ec2wa2unjUw"}}]}
 </script>
+<!-- shorts-data:end -->
 </head>
 <body>
 
@@ -227,15 +229,17 @@
 <!-- ============ SHORTS ============ -->
 <section id="shorts">
   <div class="wrap">
-    <h2 class="section-title">YouTube Shorts</h2>
-    <p class="section-sub">Six songs in short form. Tap one to watch.</p>
+    <h2 class="section-title">More Shorts</h2>
+    <p class="section-sub">A few earlier ones, refreshed whenever a new Short goes up. Tap one to watch.</p>
     <div class="shorts-grid">
+<!-- shorts:start -->
       <a href="https://www.youtube.com/shorts/SuC9euhBQz0" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/SuC9euhBQz0/oar2.jpg" alt="It&#x27;s Hard to Breathe, a Short by Sean Creighton Songwriter" style="object-fit:contain;background:#000"><span>It&#x27;s Hard to Breathe</span></a>
       <a href="https://www.youtube.com/shorts/jOXZtriKixQ" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/jOXZtriKixQ/oar2.jpg" alt="Big Wheels and Tons of Steel, a Short by Sean Creighton Songwriter"><span>Big Wheels and Tons of Steel</span></a>
       <a href="https://www.youtube.com/shorts/t4oDjlVpMzQ" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/t4oDjlVpMzQ/oar2.jpg" alt="Angel, a Short by Sean Creighton Songwriter"><span>Angel</span></a>
       <a href="https://www.youtube.com/shorts/cri81ViiZy4" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/cri81ViiZy4/oar2.jpg" alt="Shine Your Light, a Short by Sean Creighton Songwriter"><span>Shine Your Light</span></a>
       <a href="https://www.youtube.com/shorts/VEWAFvNDCHQ" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/VEWAFvNDCHQ/oar2.jpg" alt="Did You Even Notice Me?, a Short by Sean Creighton Songwriter"><span>Did You Even Notice Me?</span></a>
       <a href="https://www.youtube.com/shorts/5lDTeYH75TI" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/5lDTeYH75TI/oar2.jpg" alt="A Friend Like You, a Short by Sean Creighton Songwriter"><span>A Friend Like You</span></a>
+<!-- shorts:end -->
     </div>
   </div>
 </section>
