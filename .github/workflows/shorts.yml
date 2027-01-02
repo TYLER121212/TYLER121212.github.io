@@ -1,4 +1,4 @@
-# Keeps the Shorts row on the home page in step with the YouTube channel.
+# Keeps the Shorts row and the current release on the home page up to date.
 name: Update Shorts
 
 on:
@@ -102,6 +102,136 @@ jobs:
           else:
               print("no new Shorts")
           PY
+      - name: Feature the newest release
+        run: |
+          python3 - <<'PY'
+          import html, json, re, urllib.parse, urllib.request
+
+          SITE = "songwriter"
+          APPLE = "https://itunes.apple.com/lookup?id=6769492702&entity=album&limit=200"
+          TOPIC = "UCwDB-mzxzti64uKYW7aOypg"  # "Sean Creighton Songwriter - Topic" on YouTube
+          SPOTIFY = "https://open.spotify.com/artist/5PpXKelwRVOYwlV9UunlZf"
+
+
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return r.read().decode("utf-8", "replace")
+
+
+          def song(name):
+              name = re.sub(r"\s*-\s*(Single|EP)$", "", name)
+              return re.sub(r"\s*[\(\[](?:live|acoustic)[^\)\]]*[\)\]]", "", name, flags=re.I).strip()
+
+
+          def key(title):
+              return re.sub(r"[^a-z0-9]", "", song(html.unescape(title)).lower())
+
+
+          def search(title):
+              page = get("https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": title + " Sean Creighton Songwriter"}))
+              for part in page.split('"videoRenderer":{')[1:]:
+                  vid = re.match(r'"videoId":"([\w-]{11})"', part)
+                  name = re.search(r'"title":\{"runs":\[\{"text":("(?:[^"\\]|\\.)*")', part)
+                  owner = re.search(r'"ownerText":.{0,600}?"browseId":"(UC[\w-]{22})"', part, re.S)
+                  if vid and name and owner and owner[1] == TOPIC and key(json.loads(name[1])) == key(title):
+                      return vid[1]
+
+
+          def topic_video(title):
+              for _ in range(4):  # YouTube search results vary between requests
+                  vid = search(title)
+                  if vid:
+                      return vid
+
+
+          def listed(page, cid, title):
+              """The video id of this release if the song list already has it."""
+              for m in re.finditer(r'<a (?:class="alb" )?data-yt="([\w-]{11})" data-apple="([^"]*)"[^>]*>(.*?)</a>', page, re.S):
+                  caption = re.sub(r"<[^>]+>|&#9654;", "", m[3])
+                  if m[2].split("?")[0].endswith("/" + cid) or key(caption) == key(title):
+                      return m[1]
+
+
+          def update(page):
+              albums = [x for x in json.loads(get(APPLE))["results"] if x.get("wrapperType") == "collection"]
+              albums.sort(key=lambda x: x["releaseDate"], reverse=True)
+              if not albums:
+                  return page
+              opening = '<div class="albgrid">\n' if SITE == "main" else '<ul class="songs">\n'
+              if opening not in page:
+                  raise ValueError("song list not found")
+              newer, newest = None, None  # newer = video id of the next newer release in the list
+              for n, x in enumerate(albums):
+                  cid, title = str(x["collectionId"]), song(x["collectionName"])
+                  url = x["collectionViewUrl"].split("?")[0]
+                  if SITE == "songwriter":
+                      url = "https://music.apple.com/us/album/" + cid
+                  art = x["artworkUrl100"].replace("100x100bb", "440x440bb")
+                  vid = listed(page, cid, title)
+                  t = html.escape(title, quote=True)
+                  row = None
+                  if not vid:
+                      vid = topic_video(title)
+                      if not vid:
+                          print("no official video yet:", title)
+                          continue
+                      if SITE == "main":
+                          row = (f'<a class="alb" data-yt="{vid}" data-apple="{url}" href="{url}" target="_blank" rel="noopener">'
+                                      f'<img loading="lazy" width="220" height="220" src="{art}" alt="Cover art for {t}"><span class="cap">{t}</span></a>')
+                      else:
+                          row = (f'<li><a data-yt="{vid}" data-apple="{url}" href="https://youtu.be/{vid}"><b>&#9654;</b>{t}</a></li>')
+                  if row:
+                      at = page.index(opening) + len(opening)
+                      if newer:
+                          found = page.find(f'data-yt="{newer}"', at)
+                          if found >= 0:
+                              at = page.index("\n", found) + 1
+                      page = page[:at] + row + "\n" + page[at:]
+                  newer = vid
+                  if n == 0:
+                      newest = (t, vid, url, art, x["artworkUrl100"])
+              if newest:
+                  t, vid, url, art, raw = newest
+                  links = [("Apple Music", url), ("Spotify", SPOTIFY)]
+                  upc = re.search(r"/(\d{12,13})\.(?:png|jpg)/", raw)
+                  if upc:
+                      promo = "https://release.landr.com/" + upc[1]
+                      try:
+                          if key(html.unescape(t)) in re.sub(r"[^a-z0-9]", "", html.unescape(get(promo)).lower()):
+                              links.insert(0, ("All streaming stores", promo))
+                      except Exception as e:
+                          print("promo link skipped:", e)
+                  play = f'data-yt="{vid}" data-apple="{url}" href="https://youtu.be/{vid}"'
+                  cover = (f'<a {play}><img src="{art}" alt="Cover art for {t}" width="440" height="440" '
+                           f'style="display:block;margin:0 auto 14px;width:100%;max-width:300px;height:auto;border-radius:12px"></a>')
+                  main = SITE == "main"
+                  box = "margin:22px auto;max-width:640px" if main else "margin:26px auto 0;max-width:560px"
+                  cls, other = ("subbtn", "color:#9fd0ff") if main else ("btn primary", "color:#ffd9a0")
+                  more = " &nbsp;&middot;&nbsp; ".join(
+                      f'<a href="{u}" target="_blank" rel="noopener" style="{other};display:inline-block;padding:8px 2px">{n}</a>' for n, u in links)
+                  block = (f'<div class="release" style="{box};background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);'
+                           f'border-radius:14px;padding:16px 18px;text-align:center;">\n'
+                           f'<p style="margin:0 0 12px;font-size:1.25rem;font-weight:800;">New single: {t}</p>\n{cover}\n'
+                           f'<p style="margin:0 0 8px;"><a class="{cls}" {play}>&#9654; Play the song</a></p>\n'
+                           f'<p style="margin:0;">{more}</p>\n</div>')
+                  page, count = re.subn(r"(<!-- release:start -->\n).*?(<!-- release:end -->)", lambda m: m[1] + block + "\n" + m[2], page, flags=re.S)
+                  if count != 1:
+                      raise ValueError("release marker not found")
+              return page
+
+
+          try:
+              old = open("index.html", encoding="utf-8", newline="").read()
+              new = update(old)
+              if new != old:
+                  open("index.html", "w", encoding="utf-8", newline="").write(new)
+                  print("release section updated")
+              else:
+                  print("no new release")
+          except Exception as e:
+              print("::warning::release update skipped, page left as it is:", e)
+          PY
       - name: Publish if anything changed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -109,6 +239,6 @@ jobs:
           git diff --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update Shorts from YouTube"
+          git commit -am "Update Shorts and releases"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
